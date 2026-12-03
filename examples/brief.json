@@ -1,0 +1,1 @@
+{"product":"Review queue","audience":"Operator","outcome":"Review an item","checks":[{"kind":"visible","selector":"h1"},{"kind":"click_visible","selector":"#review","expect":"#done"},{"kind":"keyboard_visible","selector":"#review","key":"Enter","expect":"#done"}]}
