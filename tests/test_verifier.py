@@ -71,4 +71,7 @@ class VerifyTests(unittest.TestCase):
             'new WebSocket("wss://example.invalid/blocked")</script></body>'))
         receipt=verify(BRIEF,self.candidate,self.root/"network")
         self.assertFalse(receipt["passed"])
-        self.assertTrue(all(v["blocked_requests"] for v in receipt["viewports"]))
+        self.assertEqual(len(receipt["viewports"]),3)
+        for view in receipt["viewports"]:
+            self.assertIn("websocket",view["blocked_requests"])
+            self.assertIn("https://example.invalid/blocked",view["blocked_requests"])

@@ -70,7 +70,9 @@ def verify(brief, candidate, out, browser=None):
                 context.route("**/*",route)
                 def websocket(ws):
                     blocked.append("websocket")
-                    ws.close()
+                    # A route is mocked unless connect_to_server() is called.
+                    # Closing synchronously inside the callback can deadlock.
+                    # Never open an upstream connection.
                 context.route_web_socket("**/*",websocket)
                 page=context.new_page();page.on("pageerror",lambda e: errors.append(str(e)))
                 page.on("response",lambda r: errors.append("HTTP "+str(r.status)+" "+r.url.split("?")[0]) if r.status>=400 else None)
