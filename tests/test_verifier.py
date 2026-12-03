@@ -51,3 +51,24 @@ class VerifyTests(unittest.TestCase):
         bad=verify(BRIEF,self.candidate,self.root/"bad")
         self.assertFalse(bad["passed"])
         self.assertTrue(all(not v["passed"] for v in bad["viewports"]))
+
+    def test_fill_interaction(self):
+        brief = {**BRIEF, "checks":[{"kind":"fill_visible","selector":"#name",
+                                    "value":"example","expect":"#done"}]}
+        (self.candidate/"index.html").write_text(
+            '<!doctype html><html lang="en"><title>Fill</title><body>'
+            '<label>Name <input id="name"></label><p hidden id="done">Ready</p>'
+            '<script>document.querySelector("#name").addEventListener("input",'
+            '()=>{document.querySelector("#done").hidden=false})</script></body></html>')
+        receipt=verify(brief,self.candidate,self.root/"fill")
+        self.assertTrue(receipt["passed"])
+        self.assertTrue(all(v["checks"][0]["passed"] for v in receipt["viewports"]))
+
+    def test_nonlocal_requests_blocked(self):
+        path=self.candidate/"index.html"
+        path.write_text(path.read_text().replace("</body>",
+            '<script>fetch("https://example.invalid/blocked").catch(()=>{});'
+            'new WebSocket("wss://example.invalid/blocked")</script></body>'))
+        receipt=verify(BRIEF,self.candidate,self.root/"network")
+        self.assertFalse(receipt["passed"])
+        self.assertTrue(all(v["blocked_requests"] for v in receipt["viewports"]))

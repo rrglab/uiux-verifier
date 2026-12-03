@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, hashlib, html, json, shutil
+import hashlib, html, json, shutil
 from pathlib import Path
 
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()

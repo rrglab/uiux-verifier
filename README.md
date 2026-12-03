@@ -2,7 +2,7 @@
 
 A standalone browser acceptance gate for static UI prototypes, extracted from the REHT Research Group UI/UX Factory. Acceptance criteria stay outside the candidate.
 
-Python 3.11+, Playwright 1.61.0 and Chromium. Node is optional for non-executing inline JavaScript syntax preflight.
+Python 3.11+, Playwright 1.61–1.62 and Chromium. Node is optional for non-executing inline JavaScript syntax preflight.
 
 ```sh
 python -m pip install -e .
