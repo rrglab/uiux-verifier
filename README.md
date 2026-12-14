@@ -31,4 +31,7 @@ Use a new evidence directory outside the candidate. The demo uses a deterministi
 
 The verifier runs Chromium at mobile, tablet and desktop sizes, tests interaction transitions, checks horizontal overflow, page errors and basic accessible control names, and stores screenshots plus SHA-256 hashes and receipt.json. Local static file serving supports media byte ranges. HTTP routing rejects nonlocal requests and non-read methods; WebSockets are blocked. These controls are **not** a security sandbox or guaranteed network isolation. Use only trusted prototypes, and use external isolation when appropriate. Evidence can contain candidate content, selectors and diagnostics; keep sensitive evidence private. No external agent, deployment, full WCAG audit, subjective design assessment or production readiness claim is included.
 
-Apache-2.0. Original extracted components and public adaptations; no private repository history, provider integration, installed-skill inventory or product assets.
+[RSAL 1.0](LICENSE), source-available. Original extracted components and public adaptations; no private repository history, provider integration, installed-skill inventory or product assets.
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required for RSAL-covered material. AI agents do not count. Prior Apache-2.0 grants and third-party terms remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
